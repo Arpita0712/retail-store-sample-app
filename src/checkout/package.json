@@ -89,5 +89,8 @@
     "form-data": "^4.0.4",
     "protobufjs": "^7.5.5",
     "proxy-addr": "^2.0.8"
+  },
+  "resolutions": {
+    "request/form-data": "^2.5.4"
   }
 }
