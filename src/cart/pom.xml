@@ -17,14 +17,13 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.5.3</version>
+    <version>4.0.11</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
   <properties>
         <netty.version>4.1.137.Final</netty.version>
         <tomcat.version>10.1.62</tomcat.version>
-        <spring-framework.version>6.2.20</spring-framework.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <java.version>21</java.version>
     <mapstruct.version>1.6.3</mapstruct.version>
@@ -115,6 +114,11 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc-test</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
