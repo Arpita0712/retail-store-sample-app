@@ -1,0 +1,35 @@
+name: CI 
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+  workflow_dispatch:
+
+permissions:
+  id-token: write # Required for keyless AWS OIDC login
+  contents: write # Required to commit the new image tag back to Git
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: eksstarter/catalog
+  VALUES_FILE: deploy/kubernetes/charts/catalog/values.yaml
+
+jobs:
+  lint:
+    uses: ./.github/workflows/lint.yml
+
+  sonarqube:
+    needs: lint
+    uses: ./.github/workflows/sonarqube.yml
+    secrets: inherit
+
+  build-and-push:
+    needs: sonarqube
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    uses: ./.github/workflows/build-push.yml
+    with:
+      aws_region: us-east-1
+      ecr_prefix: eksstarter
+    secrets: inherit

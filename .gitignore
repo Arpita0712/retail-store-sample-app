@@ -3,6 +3,7 @@
 .terraform
 *.tfstate*
 *.lock.hcl
+!terraform-eks/.terraform.lock.hcl
 *.log
 .vscode
 reports

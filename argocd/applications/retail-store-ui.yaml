@@ -8,12 +8,23 @@ metadata:
 spec:
   project: retail-store
   source:
-    repoURL: https://github.com/LondheShubham153/retail-store-sample-app
+    repoURL: https://github.com/Arpita0712/retail-store-sample-app
     targetRevision: main
     path: src/ui/chart
     helm:
       valueFiles:
         - values.yaml
+      values: |
+        ingress:
+          enabled: false
+        ingresses:
+          - name: public
+            className: alb
+            hosts: []
+            annotations: {}
+            tls: []
+        certManager:
+          createClusterIssuer: false
   destination:
     server: https://kubernetes.default.svc
     namespace: retail-store

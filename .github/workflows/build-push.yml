@@ -1,0 +1,73 @@
+name: Stage 3 - Build, Scan & Push to ECR
+
+on:
+  workflow_call:
+    inputs:
+      aws_region:
+        type: string
+        default: us-east-1
+      ecr_prefix:
+        type: string
+        default: eksstarter
+    secrets:
+      AWS_ROLE_ARN:
+        required: true
+
+jobs:
+  build-and-push:
+    name: Build & Push (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [catalog, ui, cart, orders, checkout]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ inputs.aws_region }}
+
+      - name: Login to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build Docker image
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          TAG: ${{ github.sha }}
+        run: |
+          docker build -t $REGISTRY/${{ inputs.ecr_prefix }}/${{ matrix.service }}:$TAG ./src/${{ matrix.service }}
+
+      - name: Scan image for CRITICAL vulnerabilities (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ steps.ecr.outputs.registry }}/${{ inputs.ecr_prefix }}/${{ matrix.service }}:${{ github.sha }}
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          severity: 'CRITICAL'
+
+      - name: Push image & update Helm values
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          TAG: ${{ github.sha }}
+        run: |
+          docker push $REGISTRY/${{ inputs.ecr_prefix }}/${{ matrix.service }}:$TAG
+
+          VALUES_FILE="deploy/kubernetes/charts/${{ matrix.service }}/values.yaml"
+          yq -i '.image.repository = "'"$REGISTRY/${{ inputs.ecr_prefix }}/${{ matrix.service }}"'"' $VALUES_FILE
+          yq -i '.image.tag = "'"$TAG"'"' $VALUES_FILE
+
+      - name: Commit updated image tags (triggers Argo CD)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git pull --rebase origin main
+          git add deploy/kubernetes/charts/*/values.yaml
+          git diff --cached --quiet || git commit -m "chore: update image tags to ${{ github.sha }} [skip ci]"
+          git push
