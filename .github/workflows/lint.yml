@@ -34,6 +34,11 @@ jobs:
           done
 
       - name: Scan Terraform for misconfigurations (Trivy)
-        run: |
-          curl -sfL https://githubusercontent.com | sudo sh -s -- -b /usr/local/bin
-          trivy config --tf-exclude-downloaded-modules --exit-code 1 --severity CRITICAL terraform-eks
+        uses: aquasecurity/trivy-action@v0.36.0
+        env:
+          TRIVY_TF_EXCLUDE_DOWNLOADED_MODULES: true
+        with:
+          scan-type: 'config'
+          scan-ref: 'terraform-eks'
+          exit-code: '1'
+          severity: 'CRITICAL'
