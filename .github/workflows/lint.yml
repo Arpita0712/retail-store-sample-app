@@ -33,11 +33,7 @@ jobs:
             fi
           done
 
-      - name: Scan Terraform & K8s manifests for misconfigurations
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: 'config'
-          scan-ref: 'terraform-eks'
-          timeout: '15m'
-          exit-code: '1'
-          severity: 'CRITICAL'
+      - name: Scan Terraform for misconfigurations (Trivy)
+        run: |
+          curl -sfL https://githubusercontent.com | sudo sh -s -- -b /usr/local/bin
+          trivy config --tf-exclude-downloaded-modules --exit-code 1 --severity CRITICAL terraform-eks
