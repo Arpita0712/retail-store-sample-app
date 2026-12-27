@@ -38,5 +38,6 @@ jobs:
         with:
           scan-type: 'config'
           scan-ref: '.'
+          timeout: '15m'
           exit-code: '1'
           severity: 'CRITICAL'
