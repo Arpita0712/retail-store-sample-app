@@ -22,6 +22,7 @@ import com.amazon.sample.ui.util.ToggleHealthIndicator;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -102,7 +103,9 @@ public class UtilityController {
   public ResponseEntity<Map<String, List<String>>> statusHeaders(
     @RequestHeader HttpHeaders headers
   ) {
-    return ResponseEntity.ok().body(headers);
+    Map<String, List<String>> headerMap = new LinkedHashMap<>();
+    headers.forEach((name, values) -> headerMap.put(name, List.copyOf(values)));
+    return ResponseEntity.ok(headerMap);
   }
 
   @GetMapping("/panic")

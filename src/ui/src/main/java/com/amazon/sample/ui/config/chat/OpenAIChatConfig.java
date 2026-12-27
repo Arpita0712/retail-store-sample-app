@@ -22,7 +22,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
-import org.springframework.ai.openai.api.OpenAiApi;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
@@ -49,17 +48,11 @@ public class OpenAIChatConfig {
       .model(properties.getModel())
       .temperature(properties.getTemperature())
       .maxTokens(properties.getMaxTokens())
+      .baseUrl(openaiProperties.getBaseUrl())
+      .apiKey(openaiProperties.getApiKey())
       .build();
 
-    var chatModel = OpenAiChatModel.builder()
-      .openAiApi(
-        OpenAiApi.builder()
-          .baseUrl(openaiProperties.getBaseUrl())
-          .apiKey(openaiProperties.getApiKey())
-          .build()
-      )
-      .defaultOptions(modelOptions)
-      .build();
+    var chatModel = OpenAiChatModel.builder().options(modelOptions).build();
     return ChatClient.create(chatModel);
   }
 }
