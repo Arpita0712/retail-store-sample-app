@@ -6,7 +6,10 @@ locals {
 resource "aws_iam_openid_connect_provider" "github" {
   url             = "https://${local.github_oidc_host}"
   client_id_list  = [local.aws_sts_aud]
-  thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aea1", "1c58a3a8518e8759bf075b76b750d4f2df264fcd"]
+  thumbprint_list = [
+    "6938fd4d98bab03faadb97b34396831e3780aea1",
+    "1c58a3a8518e8759bf075b76b750d4f2df264fcd"
+  ]
 
   tags = local.tags
 }
