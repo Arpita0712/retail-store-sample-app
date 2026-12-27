@@ -40,6 +40,6 @@ jobs:
           TRIVY_QUIET: true
         with:
           scan-type: 'config'
-          scan-ref: 'terraform-eks'
+          skip-dirs: 'terraform,src,deploy,argocd,docs'
           exit-code: '1'
           severity: 'CRITICAL'
