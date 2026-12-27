@@ -14,7 +14,7 @@ permissions:
 env:
   AWS_REGION: us-east-1
   ECR_REPOSITORY: eksstarter/catalog
-  VALUES_FILE: deploy/kubernetes/charts/catalog/values.yaml
+  VALUES_FILE: src/catalog/chart/values.yaml
 
 jobs:
   lint:

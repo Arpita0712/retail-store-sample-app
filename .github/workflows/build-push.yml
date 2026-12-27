@@ -65,7 +65,7 @@ jobs:
         run: |
           docker push $REGISTRY/${{ inputs.ecr_prefix }}/${{ matrix.service }}:$TAG
 
-          VALUES_FILE="deploy/kubernetes/charts/${{ matrix.service }}/values.yaml"
+          VALUES_FILE="src/${{ matrix.service }}/chart/values.yaml"
           yq -i '.image.repository = "'"$REGISTRY/${{ inputs.ecr_prefix }}/${{ matrix.service }}"'"' $VALUES_FILE
           yq -i '.image.tag = "'"$TAG"'"' $VALUES_FILE
 
@@ -73,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add deploy/kubernetes/charts/${{ matrix.service }}/values.yaml
+          git add src/${{ matrix.service }}/chart/values.yaml
           git diff --cached --quiet || git commit -m "chore(${{ matrix.service }}): update image tag to ${{ github.sha }} [skip ci]"
           for i in 1 2 3 4 5; do
             git pull --rebase origin main && git push origin main && break
