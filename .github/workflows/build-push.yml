@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
@@ -44,7 +46,7 @@ jobs:
           docker build -t $REGISTRY/${{ inputs.ecr_prefix }}/${{ matrix.service }}:$TAG ./src/${{ matrix.service }}
 
       - name: Scan image for CRITICAL vulnerabilities (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ steps.ecr.outputs.registry }}/${{ inputs.ecr_prefix }}/${{ matrix.service }}:${{ github.sha }}
           format: 'table'
@@ -67,7 +69,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
-          git pull --rebase origin main
-          git add deploy/kubernetes/charts/*/values.yaml
-          git diff --cached --quiet || git commit -m "chore: update image tags to ${{ github.sha }} [skip ci]"
-          git push
+          git add deploy/kubernetes/charts/${{ matrix.service }}/values.yaml
+          git diff --cached --quiet || git commit -m "chore(${{ matrix.service }}): update image tag to ${{ github.sha }} [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin main && break
+            sleep 3
+          done
