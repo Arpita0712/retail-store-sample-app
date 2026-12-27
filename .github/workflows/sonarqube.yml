@@ -9,6 +9,8 @@ on:
         required: true
       SONAR_PROJECT_KEY:
         required: true
+      SONAR_ORGANIZATION:
+        required: true
 
 jobs:
   sonarqube:
@@ -27,5 +29,6 @@ jobs:
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         with:
           args: >
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
             -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
             -Dsonar.sources=src
