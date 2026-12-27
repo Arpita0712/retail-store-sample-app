@@ -4,9 +4,9 @@
 
 replicaCount: 1
 image:
-  repository: public.ecr.aws/aws-containers/retail-store-sample-orders
+  repository: 319008622082.dkr.ecr.us-east-1.amazonaws.com/eksstarter/orders
   pullPolicy: Always
-  tag: "1.2.2"
+  tag: "7beecd60aff6171322c6288bc894994b0a973768"
 imagePullSecrets:
   - name: regcred
 nameOverride: ""
