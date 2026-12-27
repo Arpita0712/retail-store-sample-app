@@ -6,7 +6,7 @@ replicaCount: 1
 image:
   repository: 319008622082.dkr.ecr.us-east-1.amazonaws.com/eksstarter/cart
   pullPolicy: Always
-  tag: "7beecd60aff6171322c6288bc894994b0a973768"
+  tag: "e30a9ecec1e9a1def94ae32da3361c4c1d184534"
 imagePullSecrets:
   - name: regcred
 nameOverride: ""
