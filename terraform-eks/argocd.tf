@@ -6,6 +6,7 @@ resource "helm_release" "argocd" {
   repository = "https://argoproj.github.io/argo-helm"
   chart      = "argo-cd"
   version    = var.argocd_chart_version
+  timeout    = 900
 
   values = [
     yamlencode({
@@ -19,14 +20,23 @@ resource "helm_release" "argocd" {
         extraArgs = ["--insecure"]
       }
       controller = {
+        metrics = {
+          enabled = true
+          serviceMonitor = {
+            enabled = true
+            additionalLabels = {
+              release = "kube-prometheus-stack"
+            }
+          }
+        }
         resources = {
           requests = {
             cpu    = "100m"
-            memory = "128Mi"
+            memory = "256Mi"
           }
           limits = {
             cpu    = "500m"
-            memory = "512Mi"
+            memory = "1Gi"
           }
         }
       }
