@@ -30,7 +30,7 @@ resource "aws_iam_role" "github_actions_ecr" {
           "${local.github_oidc_host}:aud" = local.aws_sts_aud
         }
         StringLike = {
-          "${local.github_oidc_host}:sub" = "repo:${var.github_repo}:*"
+          "${local.github_oidc_host}:sub" = ["repo:${var.github_repo}:*", "repo:Arpita0712@*/retail-store-sample-app@*:*"]
         }
       }
     }]
