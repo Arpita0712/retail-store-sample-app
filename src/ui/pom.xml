@@ -19,7 +19,6 @@
 
 	<properties>
 		<httpclient5.version>5.6.4</httpclient5.version>
-        <netty.version>4.1.137.Final</netty.version>
         <thymeleaf.version>3.1.5.RELEASE</thymeleaf.version>
 		<java.version>21</java.version>
 		<org.mapstruct.version>1.6.3</org.mapstruct.version>
