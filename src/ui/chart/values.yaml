@@ -4,9 +4,9 @@
 
 replicaCount: 1
 image:
-  repository: public.ecr.aws/aws-containers/retail-store-sample-ui
+  repository: 319008622082.dkr.ecr.us-east-1.amazonaws.com/eksstarter/ui
   pullPolicy: Always
-  tag: "1.2.2"
+  tag: "8e3901503c609e8d632540d6a355e4e2032d5403"
 imagePullSecrets:
   - name: regcred
 nameOverride: ""
@@ -125,7 +125,6 @@ ingresses:
       - secretName: tls-secret
         hosts:
           - retail-store.trainwithshubham.com
-
 # Cert Manager Configuration
 certManager:
   createClusterIssuer: true
